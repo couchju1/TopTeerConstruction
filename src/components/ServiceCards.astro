@@ -43,9 +43,6 @@ const icons: Record<string, string> = {
               <span class="service-cards-desc">{service.short}</span>
               <span class="service-cards-more">
                 Learn more
-                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="square" />
-                </svg>
               </span>
             </span>
           </a>
@@ -162,27 +159,14 @@ const icons: Record<string, string> = {
   }
 
   .service-cards-more {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
     margin-top: var(--space-2);
     font-weight: 600;
     color: var(--color-white);
   }
 
-  .service-cards-more svg {
-    color: var(--color-accent-on-band);
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
   .service-cards-link:hover .service-cards-photo :global(img),
   .service-cards-link:focus-visible .service-cards-photo :global(img) {
     transform: scale(1.03);
-  }
-
-  .service-cards-link:hover .service-cards-more svg,
-  .service-cards-link:focus-visible .service-cards-more svg {
-    transform: translateX(4px);
   }
 
   .service-cards-link:hover .service-cards-name,

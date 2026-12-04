@@ -28,13 +28,14 @@ import { estimateCopy as copy } from '../../lib/page-copy';
 <style>
   .free-estimate {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-7);
     padding-block: var(--space-7) var(--space-8);
   }
 
   @media (min-width: 64rem) {
     .free-estimate {
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: var(--space-8);
       align-items: start;
     }

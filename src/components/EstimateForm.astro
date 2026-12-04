@@ -89,22 +89,25 @@ const accept = [...ACCEPTED_TYPES, ...ACCEPTED_EXTENSIONS].join(',');
 <style>
   .estimate-form {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
   }
 
   .estimate-form-row {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
   }
 
   @media (min-width: 36rem) {
     .estimate-form-row {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
 
   .estimate-form-field {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
     align-content: start;
   }
@@ -134,6 +137,7 @@ const accept = [...ACCEPTED_TYPES, ...ACCEPTED_EXTENSIONS].join(',');
   }
 
   .estimate-form-field input[type="file"] {
+    max-width: 100%;
     min-height: 48px;
     padding: var(--space-2) 0;
   }
