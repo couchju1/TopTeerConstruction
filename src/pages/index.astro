@@ -14,11 +14,18 @@ import ServiceCards from '../components/ServiceCards.astro';
 import { estimatePath, telHref } from '../lib/config';
 import { homeCopy as copy } from '../lib/home-copy';
 import { getBeforeAfterPair, getProjects } from '../lib/projects';
-import heroPhoto from '../assets/photos/hero-kitchen.jpg';
+import kitchenPhoto from '../assets/photos/hero-kitchen.jpg';
+import heroPhoto from '../assets/photos/projects/lake-deck.jpg';
+import deckPhoto from '../assets/photos/projects/backyard-deck.jpg';
+import sidingPhoto from '../assets/photos/projects/siding-house-after.jpg';
 import chadPhoto from '../assets/photos/chad-erickson.jpg';
 
 const pair = await getBeforeAfterPair();
-const servicePhotos: Record<string, ImageMetadata> = { remodeling: heroPhoto };
+const servicePhotos: Record<string, ImageMetadata> = {
+  remodeling: kitchenPhoto,
+  decks: deckPhoto,
+  siding: sidingPhoto,
+};
 for (const project of await getProjects()) servicePhotos[project.data.service] ??= project.data.cover;
 ---
 <Base title={copy.title} description={copy.description}>
@@ -45,10 +52,23 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     </div>
   </section>
 
-  <Section aria-labelledby="home-services-heading" class="home-services">
+  <Section aria-labelledby="home-services-heading" class="home-section">
+    <p class="home-label">{copy.servicesLabel}</p>
     <h2 id="home-services-heading" class="home-heading">{copy.servicesHeading}</h2>
     <ServiceCards photos={servicePhotos} />
   </Section>
+
+  <section class="home-intro" aria-labelledby="home-intro-heading">
+    <div class="home-intro-photo">
+      <Picture src={chadPhoto} alt={copy.introAlt} sizes="(min-width: 48rem) 42vw, 100vw" />
+    </div>
+    <div class="home-intro-text">
+      <p class="home-label">{copy.introLabel}</p>
+      <h2 id="home-intro-heading" class="home-heading"><Fact text={copy.introHeading} name="Intro heading" /></h2>
+      <p class="home-intro-body"><Fact text={copy.introBody} name="Intro body" /></p>
+      <a class="home-intro-link" href="/about/">{copy.introLink}</a>
+    </div>
+  </section>
 
   <Section tone="white" class="home-proof" aria-label="Quick facts">
     <ProofStrip items={copy.proof} />
@@ -63,26 +83,17 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     )
   }
 
-  <Section tone="spruce" aria-labelledby="home-process-heading">
+  <Section class="home-section" aria-labelledby="home-process-heading">
+    <p class="home-label">{copy.processLabel}</p>
     <h2 id="home-process-heading" class="home-heading">{copy.processHeading}</h2>
     <ProcessSteps steps={copy.steps} />
   </Section>
 
-  <Section grid="5-7" aria-labelledby="home-intro-heading">
-    <div class="home-intro-photo">
-      <Picture src={chadPhoto} alt={copy.introAlt} sizes="(min-width: 48rem) 30vw, 100vw" />
-    </div>
-    <div class="home-intro-text">
-      <h2 id="home-intro-heading"><Fact text={copy.introHeading} name="Intro heading" /></h2>
-      <p><Fact text={copy.introBody} name="Intro body" /></p>
-      <a class="home-intro-link" href="/about/">{copy.introLink}</a>
-    </div>
-  </Section>
-
   <Reviews />
 
-  <Section tone="white" grid="5-7" aria-labelledby="home-area-heading">
+  <Section tone="white" grid="5-7" class="home-section" aria-labelledby="home-area-heading">
     <div>
+      <p class="home-label">{copy.areaLabel}</p>
       <h2 id="home-area-heading" class="home-heading"><Fact text={copy.areaHeading} name="Area heading" /></h2>
       <p><Fact text={copy.areaBody} name="Area body" /></p>
       <a class="home-area-link" href="/service-area/">{copy.areaLink}</a>
@@ -113,14 +124,14 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 30% 50%;
+    object-position: 60% 45%;
   }
 
   .home-hero-photo::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(0deg, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.7) 45%, rgb(10 10 10 / 0.2) 100%);
+    background: linear-gradient(0deg, rgb(10 10 10 / 0.92) 0%, rgb(10 10 10 / 0.7) 45%, rgb(10 10 10 / 0.5) 100%);
   }
 
   .home-hero-inner {
@@ -184,22 +195,42 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     }
 
     .home-hero-photo::after {
-      background: linear-gradient(90deg, rgb(10 10 10 / 0.88) 0%, rgb(10 10 10 / 0.65) 45%, rgb(10 10 10 / 0.1) 85%);
+      background: linear-gradient(90deg, rgb(10 10 10 / 0.85) 0%, rgb(10 10 10 / 0.7) 40%, rgb(10 10 10 / 0) 72%);
     }
   }
 
+  .home-section {
+    padding-block: var(--space-8);
+  }
+
   .home-proof {
-    padding-block: var(--space-6);
+    padding-block: var(--space-7);
+  }
+
+  .home-label {
+    display: inline-block;
+    margin-bottom: var(--space-4);
+    padding: var(--space-1) var(--space-3);
+    border: 2px solid currentColor;
+    font-size: var(--step--1);
+    font-weight: 600;
   }
 
   .home-heading {
     margin-bottom: var(--space-6);
+    padding-left: var(--space-4);
+    border-left: 6px solid var(--color-accent);
+    font-size: calc(var(--step-3) * 1.1);
   }
 
+  .home-intro {
+    display: grid;
+    background: var(--color-band);
+    color: var(--color-on-band);
+  }
 
   .home-intro-photo {
     aspect-ratio: 1;
-    max-width: 26rem;
     overflow: hidden;
   }
 
@@ -207,18 +238,44 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 20%;
   }
 
   .home-intro-text {
     display: grid;
-    gap: var(--space-4);
+    align-content: center;
     justify-items: start;
+    padding: var(--space-7) var(--gutter);
   }
 
-  .home-intro-text p {
-    max-width: 52ch;
+  .home-intro-body {
+    max-width: 46ch;
     font-size: var(--step-1);
     line-height: 1.5;
+  }
+
+  @media (min-width: 48rem) {
+    .home-section {
+      padding-block: var(--space-9);
+    }
+
+    .home-proof {
+      padding-block: var(--space-8);
+    }
+
+    .home-intro {
+      grid-template-columns: 5fr 7fr;
+    }
+
+    .home-intro-photo {
+      aspect-ratio: auto;
+      min-height: 32rem;
+      max-height: 40rem;
+    }
+
+    .home-intro-text {
+      padding: var(--space-8) var(--space-8);
+    }
   }
 
   .home-area-link {
@@ -235,6 +292,7 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    margin-top: var(--space-4);
     font-weight: 600;
     text-decoration-color: var(--color-accent);
     text-decoration-thickness: 2px;

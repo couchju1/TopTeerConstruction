@@ -17,13 +17,11 @@ const pxPerDegree = 1100;
 const lngScale = Math.cos((hub.lat * Math.PI) / 180);
 const width = 640;
 const height = 480;
+const viewBox = '-12 50 652 450';
 const project = (lat: number, lng: number) => ({
   x: width / 2 + (lng - hub.lng) * lngScale * pxPerDegree + 40,
   y: height / 2 - (lat - hub.lat) * pxPerDegree - 60,
 });
-
-const milesToPx = (miles: number) => (miles / 69) * pxPerDegree;
-const center = project(hub.lat, hub.lng);
 
 const labelPlacement: Record<string, { dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }> = {
   'Sioux Falls': { dx: 0, dy: -22, anchor: 'middle' },
@@ -43,21 +41,11 @@ const titleId = `service-area-map-title-${size}`;
 ---
 <svg
   class:list={['service-area-map', `service-area-map-${size}`]}
-  viewBox={`0 0 ${width} ${height}`}
+  viewBox={viewBox}
   role="img"
   aria-labelledby={titleId}
 >
   <title id={titleId}>Map of the towns I work in: {location.serviceTowns.join(', ')}</title>
-  {
-    [10].map((miles) => (
-      <g class="service-area-map-ring">
-        <circle cx={center.x} cy={center.y} r={milesToPx(miles)} />
-        <text x={center.x + milesToPx(miles) * 0.707 + 6} y={center.y - milesToPx(miles) * 0.707 - 6}>
-          {miles} mi
-        </text>
-      </g>
-    ))
-  }
   {
     points.map((p) => (
       <g class:list={['service-area-map-town', p.hub && 'service-area-map-hub', p.base && 'service-area-map-base']}>
@@ -82,18 +70,6 @@ const titleId = `service-area-map-title-${size}`;
     max-width: 56rem;
   }
 
-  .service-area-map-ring circle {
-    fill: none;
-    stroke: var(--color-line);
-    stroke-width: 1.5;
-    stroke-dasharray: 4 6;
-  }
-
-  .service-area-map-ring text {
-    fill: var(--color-ink-muted);
-    font-size: 16px;
-  }
-
   .service-area-map-town circle {
     fill: var(--color-ink);
   }
@@ -115,5 +91,15 @@ const titleId = `service-area-map-title-${size}`;
 
   .service-area-map-base circle {
     fill: var(--color-accent);
+  }
+
+  @media (max-width: 35.99rem) {
+    .service-area-map-town text {
+      font-size: 26px;
+    }
+
+    .service-area-map-hub text {
+      font-size: 30px;
+    }
   }
 </style>
