@@ -43,13 +43,14 @@ The site's main job is to get estimate requests: every page pushes to `/free-est
 - **Photos shrink in the browser.** Netlify caps a request at 6 MB, so the form resizes each photo to about 2000 px and 1 MB before sending.
 - **Strict copy rules.** Plain voice, written as Chad ("built by the guy who bid it"). The copy check enforces it.
 - **Reviews and projects stay hidden until real.** Reviews show once there are at least `reviews.minimumToShow` (3). Project sections need real project files.
+- **Hallmark polish (4 Dec 2026).** Justin ran the Hallmark skill (`~/.agents/skills/hallmark`) to strip what reads as AI-generated. Gone: the outlined section labels above home headings, the "Based in Tea, SD" stamp over the hero heading, the service name above each service page heading (the headings already name the service), uppercase letter-spaced labels (footer headings, before/after tags, remodeling timelines), and the arrow after "Learn more" on the service cards. The red heading bars stay. Only the wordmark keeps tracked caps. The estimate page no longer scrolls sideways at 320px (form grids use `minmax(0, 1fr)`). The Hallmark stamp is the comment at the top of `tokens.css`. Don't bring these back.
 - The build was done in 10 prompts, listed in `docs/build-prompts.md`, with the plan's sitemap, design and copy decisions behind them.
 
 ## Status (4 Dec 2026)
 
 ### Done
 - All pages built: home, five service pages, Our Work, About, Service Area, Free Estimate, Thanks, Privacy, 404. Sitemap and `robots.txt` generate.
-- Last feature work (PR #1, merged into `main` 4 Dec 2026): home page reworked with three of Chad's Facebook photos (lake deck in the hero, backyard deck and siding on the service cards), Chad's intro moved to a full-width band after services, a larger proof band, outlined section labels and red heading bars. The service area map was also made readable on phones (larger labels, 10-mile ring removed). Chad approved using the photos.
+- Last feature work (PR #1, merged into `main` 4 Dec 2026): home page reworked with three of Chad's Facebook photos (lake deck in the hero, backyard deck and siding on the service cards), Chad's intro moved to a full-width band after services, a larger proof band, outlined section labels (removed again in the Hallmark polish) and red heading bars. The service area map was also made readable on phones (larger labels, 10-mile ring removed). Chad approved using the photos.
 - Checked on 20 Nov 2026: draft build and launch build both complete (13 pages), `astro check` has 0 errors, copy check has no hits, EXIF check is clean (no project photos yet).
 
 ### Live status

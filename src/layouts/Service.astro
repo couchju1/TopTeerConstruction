@@ -27,7 +27,6 @@ if (!service) throw new Error(`Unknown service slug "${slug}"`);
   <section class:list={['service-hero', `service-hero-${hero}`, !photo && 'service-hero-text-only']} aria-labelledby="service-hero-heading">
     <div class="service-hero-inner container">
       <div class="service-hero-text">
-        <p class="service-hero-eyebrow">{service.name}</p>
         <h1 id="service-hero-heading"><Fact text={h1} name="H1" /></h1>
         <p class="service-hero-intro"><Fact text={intro} name="Intro" /></p>
         <div class="service-hero-actions">
@@ -60,15 +59,6 @@ if (!service) throw new Error(`Unknown service slug "${slug}"`);
   .service-hero-inner {
     display: grid;
     gap: var(--space-6);
-  }
-
-  .service-hero-eyebrow {
-    margin-bottom: var(--space-3);
-    color: var(--color-accent-dark);
-    font-size: var(--step--1);
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
 
   .service-hero-intro {
@@ -119,7 +109,6 @@ if (!service) throw new Error(`Unknown service slug "${slug}"`);
       align-items: end;
     }
 
-    .service-hero-wide .service-hero-eyebrow,
     .service-hero-wide h1 {
       grid-column: 1;
     }
