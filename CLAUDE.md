@@ -31,7 +31,7 @@ The site's main job is to get estimate requests: every page pushes to `/free-est
 - On Windows, `dev`, `build` and `build:prod` fail in PowerShell or cmd with "'SITE_ENV' is not recognized", because the scripts use `SITE_ENV=... astro ...`. Run them from Git Bash instead, for example `SITE_ENV=draft npx astro build`. Netlify builds on Linux, so it is not affected. A proper fix (`cross-env`, or a Node wrapper) is a dependency or script change: ask first.
 
 ## Branches and deploy
-- `main` was created on 20 Nov 2026 from `claude/new-session-d62jom`. Since 4 Dec 2026 Netlify's production branch is `main`: a push to `main` goes live at https://topteerconstruction.netlify.app/ in under a minute, so `main` is the live branch. Netlify only deploys the production branch. `claude/new-session-d62jom` is no longer deployed but is still GitHub's default branch (it matched `main` at `986bcc7` when Netlify switched). Ask me before changing the default branch or the branch Netlify publishes from.
+- `main` was created on 20 Nov 2026 from `claude/new-session-d62jom`. Since 4 Dec 2026 Netlify's production branch is `main`: a push to `main` goes live at https://topteerconstruction.netlify.app/ in under a minute, so `main` is the live branch. Netlify only deploys the production branch. `main` has also been GitHub's default branch since 4 Dec 2026. `claude/new-session-d62jom` is an old branch, no longer deployed. Ask me before changing the default branch or the branch Netlify publishes from.
 - Netlify is the chosen host (confirmed 20 Nov 2026). `netlify.toml` sets the build (`npm run build:prod`, publish `dist`, functions folder). `docs/deploy-netlify.md` has the one-time setup: connect the repo, set the SMTP variables, add the domain.
 - My other sites are on Hostinger. This one can't move there as it is, because the estimate form is a Netlify function. Moving needs a new form handler first (a PHP script, for example). Don't start that without asking.
 - Don't push to the live branch until I say so.
@@ -71,7 +71,7 @@ The site's main job is to get estimate requests: every page pushes to `/free-est
 ### Waiting on me (Justin)
 - Confirm `location.geo` (lat/lng for schema) or leave it out.
 - Pick analytics: Plausible or GA4, and set `analytics.id`.
-- The domain move, per `docs/deploy-netlify.md`. Decide whether `main` should also become GitHub's default branch.
+- The domain move, per `docs/deploy-netlify.md`.
 
 ### Next steps
 1. Confirm the SMTP variables on Netlify and send a test estimate with photos through the live Netlify site.
