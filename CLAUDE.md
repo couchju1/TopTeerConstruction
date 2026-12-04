@@ -31,7 +31,7 @@ The site's main job is to get estimate requests: every page pushes to `/free-est
 - On Windows, `dev`, `build` and `build:prod` fail in PowerShell or cmd with "'SITE_ENV' is not recognized", because the scripts use `SITE_ENV=... astro ...`. Run them from Git Bash instead, for example `SITE_ENV=draft npx astro build`. Netlify builds on Linux, so it is not affected. A proper fix (`cross-env`, or a Node wrapper) is a dependency or script change: ask first.
 
 ## Branches and deploy
-- `main` was created on 20 Nov 2026 from `claude/new-session-d62jom`. GitHub's default branch is still `claude/new-session-d62jom`. Both branches hold the same site code. Ask me before changing the default branch or the branch Netlify publishes from.
+- `main` was created on 20 Nov 2026 from `claude/new-session-d62jom`. GitHub's default branch is still `claude/new-session-d62jom`. Since PR #1 merged into `main` on 4 Dec 2026, `main` is ahead and holds the current site. `claude/new-session-d62jom` is out of date. Ask me before changing the default branch or the branch Netlify publishes from.
 - Netlify is the chosen host (confirmed 20 Nov 2026). `netlify.toml` sets the build (`npm run build:prod`, publish `dist`, functions folder). `docs/deploy-netlify.md` has the one-time setup: connect the repo, set the SMTP variables, add the domain.
 - My other sites are on Hostinger. This one can't move there as it is, because the estimate form is a Netlify function. Moving needs a new form handler first (a PHP script, for example). Don't start that without asking.
 - Don't push to the live branch until I say so.
@@ -45,30 +45,32 @@ The site's main job is to get estimate requests: every page pushes to `/free-est
 - **Reviews and projects stay hidden until real.** Reviews show once there are at least `reviews.minimumToShow` (3). Project sections need real project files.
 - The build was done in 10 prompts, listed in `docs/build-prompts.md`, with the plan's sitemap, design and copy decisions behind them.
 
-## Status (20 Nov 2026)
+## Status (4 Dec 2026)
 
 ### Done
 - All pages built: home, five service pages, Our Work, About, Service Area, Free Estimate, Thanks, Privacy, 404. Sitemap and `robots.txt` generate.
-- Last feature work (10 Oct 2026): full-width photo hero and "Our services" cards on the home page.
+- Last feature work (PR #1, merged into `main` 4 Dec 2026): home page reworked with three of Chad's Facebook photos (lake deck in the hero, backyard deck and siding on the service cards), Chad's intro moved to a full-width band after services, a larger proof band, outlined section labels and red heading bars. The service area map was also made readable on phones (larger labels, 10-mile ring removed). Chad approved using the photos.
 - Checked on 20 Nov 2026: draft build and launch build both complete (13 pages), `astro check` has 0 errors, copy check has no hits, EXIF check is clean (no project photos yet).
 
 ### Not live yet
-- topteerconstruction.com still serves a Squarespace site (checked 20 Nov 2026). DNS has not moved to Netlify.
-- No Netlify deploy statuses show on either branch on GitHub, so I can't tell whether the Netlify site is connected or which branch it would publish from. Check the Netlify dashboard before the first deploy.
+- topteerconstruction.com still serves a Squarespace site (checked 4 Dec 2026). DNS has not moved to Netlify.
+- No Netlify deploy statuses show on either branch on GitHub, including the PR #1 merge commit on `main` (checked 4 Dec 2026), so I can't tell whether the Netlify site is connected or which branch it would publish from. Check the Netlify dashboard before the first deploy.
 - SMTP variables on Netlify are unconfirmed, and the form has never been tested end to end.
 
 ### Waiting on Chad
 - Proof of insurance, insurance carrier, Sioux Falls contractor license, warranty terms (`credentials.*`). Hidden from the About page until filled in.
 - What "New construction" includes (`services[4].includes`).
 - A Google Business Profile, then its URL (`social.googleBusinessProfile`).
-- Project photos (none yet, so Our Work, galleries and the before/after slider are empty, and the build warns that the `projects` collection is empty).
+- Project photos for Our Work. The three Facebook photos are only used on the home page. There are no project entries yet, so Our Work, galleries and the before/after slider are empty, and the build warns that the `projects` collection is empty.
+- Questions on the Facebook photos: did he build both decks and the fireplace, and which town was the siding job in? Can he send the kitchen photos full size (the Facebook copies are 360x480, too small to use)?
+- His Facebook page lists Aberdeen, Brookings and Watertown, but the site says about 30 miles from Tea. Which is right?
 - At least 3 real reviews.
 - Which mailbox the site sends from, and its SMTP details.
 
 ### Waiting on me (Justin)
 - Confirm `location.geo` (lat/lng for schema) or leave it out.
 - Pick analytics: Plausible or GA4, and set `analytics.id`.
-- Netlify setup and the domain move, per `docs/deploy-netlify.md`. Decide which branch is production.
+- Netlify setup and the domain move, per `docs/deploy-netlify.md`. Decide which branch is production (`main` is the up-to-date one) and whether to make it GitHub's default branch.
 
 ### Next steps
 1. Connect Netlify, set SMTP variables, deploy to the Netlify subdomain and send a test estimate with photos.
