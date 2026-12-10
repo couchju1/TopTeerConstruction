@@ -3,3 +3,38 @@ dist
 .env
 .DS_Store
 .astro
+
+# --- Credential protection (security audit 2026-12-10) ---
+# Environment files: only the sanitized template is tracked.
+.env
+.env.*
+!.env.example
+# Private keys and keystores. Public certificates (*.crt, *.cer, *.pub) are not matched.
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+# Personal auth files some tools write into a project. No project here uses a
+# private registry; if one ever needs a tracked .npmrc, add it with `git add -f`
+# and keep tokens as ${ENV_VAR} references.
+.npmrc
+.netrc
+.git-credentials
+.pypirc
+# Credential exports (service accounts, OAuth client secrets and tokens).
+credentials*.json
+*-credentials.json
+service-account*.json
+*-service-account.json
+client_secret*.json
+token.json
+secrets*.json
+
+# Netlify CLI local state (linked site, local env).
+.netlify/
