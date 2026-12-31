@@ -51,19 +51,18 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     </div>
   </section>
 
-  <Section aria-labelledby="home-services-heading" class="home-section">
+  <Section id="services" aria-labelledby="home-services-heading" class="home-section">
     <h2 id="home-services-heading" class="home-heading">{copy.servicesHeading}</h2>
     <ServiceCards photos={servicePhotos} />
   </Section>
 
-  <section class="home-intro" aria-labelledby="home-intro-heading">
+  <section id="about" class="home-intro" aria-labelledby="home-intro-heading">
     <div class="home-intro-photo">
       <Picture src={chadPhoto} alt={copy.introAlt} sizes="(min-width: 48rem) 42vw, 100vw" />
     </div>
     <div class="home-intro-text">
       <h2 id="home-intro-heading" class="home-heading"><Fact text={copy.introHeading} name="Intro heading" /></h2>
       <p class="home-intro-body"><Fact text={copy.introBody} name="Intro body" /></p>
-      <a class="home-intro-link" href="/about/">{copy.introLink}</a>
     </div>
   </section>
 
@@ -80,18 +79,17 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     )
   }
 
-  <Section class="home-section" aria-labelledby="home-process-heading">
+  <Section id="process" class="home-section" aria-labelledby="home-process-heading">
     <h2 id="home-process-heading" class="home-heading">{copy.processHeading}</h2>
     <ProcessSteps steps={copy.steps} />
   </Section>
 
   <Reviews />
 
-  <Section tone="white" grid="5-7" class="home-section" aria-labelledby="home-area-heading">
+  <Section id="area" tone="white" grid="5-7" class="home-section" aria-labelledby="home-area-heading">
     <div>
       <h2 id="home-area-heading" class="home-heading"><Fact text={copy.areaHeading} name="Area heading" /></h2>
       <p><Fact text={copy.areaBody} name="Area body" /></p>
-      <a class="home-area-link" href="/service-area/">{copy.areaLink}</a>
     </div>
     <ServiceAreaMap />
   </Section>
@@ -246,23 +244,4 @@ for (const project of await getProjects()) servicePhotos[project.data.service] ?
     }
   }
 
-  .home-area-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: var(--space-3);
-    font-weight: 600;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 2px;
-  }
-
-  .home-intro-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: var(--space-4);
-    font-weight: 600;
-    text-decoration-color: var(--color-accent);
-    text-decoration-thickness: 2px;
-  }
 </style>

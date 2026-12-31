@@ -14,6 +14,7 @@ export const homeCopy = {
     `Callbacks ${contact.callbackPromise}`,
     `The guy who bids it builds it`,
   ] as [string, string, string],
+  serviceCta: 'Get an estimate',
   servicesHeading: 'Remodels, additions, decks and more',
   beforeAfterHeading: 'One job, start to finish',
   processHeading: 'One person, start to finish',
@@ -38,8 +39,6 @@ export const homeCopy = {
   introHeading: `Hi, I'm ${business.owner}.`,
   introBody: `I started ${business.name} so the person who bids your job is the person who builds it. No salesman, no hand-off to a crew you never met.`,
   introAlt: `${business.owner} ${business.ownerLastName} of ${business.name}, smiling, in a white company polo`,
-  introLink: 'More about me',
   areaHeading: 'Where I work',
-  areaLink: 'See every town I work in',
   areaBody: `I work within about ${location.radiusMiles} miles of ${location.city}: ${townList}. A little farther out? Call and ask.`,
 };
