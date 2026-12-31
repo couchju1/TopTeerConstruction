@@ -36,11 +36,11 @@ The site's main job is to get estimate requests: every page pushes to `/free-est
 - My other sites are on Hostinger. This one can't move there as it is, because the estimate form is a Netlify function. Moving needs a new form handler first (a PHP script, for example). Don't start that without asking.
 - Don't push to the live branch until I say so.
 
-## Three-page version (31 Dec 2026, branch `three-page-version`)
-- Justin asked for a smaller launch: home, free estimate and privacy, plus the thank-you page the form needs and the 404. `main` still has all 11 pages.
+## Three-page version (31 Dec 2026)
+- Justin asked for a smaller launch: home, free estimate and privacy, plus the thank-you page the form needs and the 404. The full 11-page version is on the branch `full-site-11-pages`.
 - The other eight pages are in `src/later-pages/`, unchanged. To bring one back, move its folder to `src/pages/` and add its link to `navItems` in `src/lib/config.ts`.
 - The menu jumps to sections of the home page. Service cards go to `/free-estimate/`.
-- Not merged. Merging to `main` puts it live, so ask Justin first.
+- Merged to `main` on 31 Dec 2026 with Justin's OK, so Chad can click through it at the Netlify address. The real domain has not moved.
 
 ## Key decisions and why
 - **Static Astro, facts in one JSON file.** Chad's details are still being confirmed, so every fact sits in one place and can be changed without touching pages.
