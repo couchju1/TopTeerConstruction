@@ -1,7 +1,8 @@
 ---
 import type { ImageMetadata } from 'astro';
 import Picture from './Picture.astro';
-import { services } from '../lib/config';
+import { estimatePath, services } from '../lib/config';
+import { homeCopy } from '../lib/home-copy';
 
 interface Props {
   photos?: Partial<Record<string, ImageMetadata>>;
@@ -23,7 +24,7 @@ const icons: Record<string, string> = {
       const photo = photos[service.slug];
       return (
         <li class:list={['service-cards-item', service.isPrimary && 'service-cards-item-primary']}>
-          <a class:list={['service-cards-link', photo ? 'service-cards-link-photo' : 'service-cards-link-plain']} href={`/${service.slug}/`}>
+          <a class:list={['service-cards-link', photo ? 'service-cards-link-photo' : 'service-cards-link-plain']} href={estimatePath} data-track="estimate" data-track-location="services">
             {photo ? (
               <span class="service-cards-photo">
                 <Picture
@@ -42,7 +43,7 @@ const icons: Record<string, string> = {
               <span class="service-cards-name">{service.name}</span>
               <span class="service-cards-desc">{service.short}</span>
               <span class="service-cards-more">
-                Learn more
+                {homeCopy.serviceCta}
               </span>
             </span>
           </a>

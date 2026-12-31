@@ -86,9 +86,10 @@ export const privacyPath = '/privacy/';
 export type NavItem = { href: string; label: string };
 
 export const navItems: NavItem[] = [
-  ...services.map((s) => ({ href: `/${s.slug}/`, label: s.name })),
-  { href: '/our-work/', label: 'Our work' },
-  { href: '/about/', label: 'About' },
+  { href: '/#services', label: 'What I do' },
+  { href: '/#about', label: 'About' },
+  { href: '/#process', label: 'How it works' },
+  { href: '/#area', label: 'Where I work' },
 ];
 
 export function isCurrent(href: string, pathname: string): boolean {
